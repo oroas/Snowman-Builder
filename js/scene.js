@@ -41,7 +41,7 @@ ground.receiveShadow = true;
 scene.add(ground);
 
 function addClouds() {
-  const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 });
+  const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
   const positions = [
     [-5, 5.5, -10],
     [4.5, 6.2, -12],
@@ -52,12 +52,12 @@ function addClouds() {
   positions.forEach(([x, y, z]) => {
     const cloud = new THREE.Group();
     [
-      [0, 0, 0, 0.9],
-      [-0.75, -0.15, 0.1, 0.65],
-      [0.75, -0.1, -0.1, 0.7],
-      [0.2, 0.35, 0.15, 0.6],
+      [0, 0, 0, 1.0],
+      [-0.85, -0.08, 0.05, 0.7],
+      [0.85, -0.06, -0.05, 0.75],
+      [0.15, 0.22, 0.05, 0.65],
     ].forEach(([cx, cy, cz, r]) => {
-      const puff = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), cloudMat);
+      const puff = new THREE.Mesh(new THREE.CircleGeometry(r, 24), cloudMat);
       puff.position.set(cx, cy, cz);
       cloud.add(puff);
     });
