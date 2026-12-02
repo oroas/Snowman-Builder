@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snowman Studio</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/viewport.css" />
+  <link rel="stylesheet" href="css/magnet-dock.css" />
+  <link rel="stylesheet" href="css/sheets.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="stage">
+    <div class="phone-frame">
+      <header class="top-bar">
+        <div class="top-icons">
+          <button id="btn-objects" class="icon-btn" title="Scene Objects">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          </button>
+          <button id="btn-export-glb" class="icon-btn" title="Export GLB">
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </button>
+        </div>
+        <h1 class="app-title">Snowman Studio</h1>
+        <p class="app-subtitle"><span id="obj-count">4</span> parts</p>
+      </header>
+
+      <main class="viewport-wrap">
+        <div id="viewport"></div>
+        <div id="transform-pill" class="transform-pill hidden">
+          <button id="mode-translate" class="pill-btn active">Move</button>
+          <button id="mode-scale" class="pill-btn">Scale</button>
+          <button id="mode-rotate" class="pill-btn">Rotate</button>
+          <button id="btn-deselect" class="pill-btn">Done</button>
+        </div>
+      </main>
+
+      <footer class="mf-dock" id="mf-st">
+        <div class="mf-row" id="mf-row" role="group" aria-label="Studio tools">
+          <button type="button" class="mf-b" id="btn-open-canvas" aria-label="Sketch 2D" title="Sketch 2D">
+            <span class="mf-f">
+              <svg class="mf-i" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+            </span>
+          </button>
+          <button type="button" class="mf-b" id="btn-open-parts" aria-label="3D Parts" title="3D Parts & GLB">
+            <span class="mf-f">
+              <svg class="mf-i" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+            </span>
+          </button>
+          <button type="button" class="mf-b" id="btn-toggle-transform" aria-label="Move or Scale" title="Move / Scale">
+            <span class="mf-f">
+              <svg class="mf-i" viewBox="0 0 24 24"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
+            </span>
+          </button>
+          <button type="button" class="mf-b" id="btn-export-png" aria-label="Export PNG" title="Export PNG">
+            <span class="mf-f">
+              <svg class="mf-i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+            </span>
+          </button>
+          <button type="button" class="mf-b" id="btn-reset-scene" aria-label="Reset Scene" title="Reset Scene">
+            <span class="mf-f">
+              <svg class="mf-i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+            </span>
+          </button>
+        </div>
+      </footer>
+
+      <div id="sheet-canvas" class="sheet hidden">
+        <div class="sheet-header">
+          <span>2D Sketch</span>
+          <button class="close-sheet" data-close="sheet-canvas">✕</button>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="draw-canvas" width="320" height="230"></canvas>
+        </div>
+        <div class="tool-row">
+          <button class="tool-btn active" data-tool="circle">Circle</button>
+          <button class="tool-btn" data-tool="closed">Shape</button>
+          <button class="tool-btn" data-tool="stroke">Stroke</button>
+          <input type="color" id="color-picker" value="#e05236" title="Color" />
+        </div>
+        <div class="control-row">
+          <label for="depth-slider">Depth <span id="depth-val">0.35</span></label>
+          <input type="range" id="depth-slider" min="0.05" max="1.2" step="0.05" value="0.35" />
+          <label class="chk"><input type="checkbox" id="bevel-toggle" checked /> Bevel</label>
+        </div>
+        <div class="sheet-actions">
+          <button id="btn-clear-canvas" class="btn">Clear</button>
+          <button id="btn-send-3d" class="btn btn-ink" disabled>Send to 3D (0)</button>
+        </div>
+      </div>
+
+      <div id="sheet-parts" class="sheet hidden">
+        <div class="sheet-header">
+          <span>3D Parts &amp; GLB</span>
+          <button class="close-sheet" data-close="sheet-parts">✕</button>
+        </div>
+        <div class="parts-grid">
+          <button id="add-snowball" class="btn">Snowball</button>
+          <button id="add-carrot" class="btn">Carrot Nose</button>
+          <button id="add-hat" class="btn">Top Hat</button>
+          <button id="add-coal" class="btn">Coal Eye</button>
+        </div>
+        <label class="file-drop" for="glb-upload">
+          <span>Import Blender .glb / .gltf</span>
+          <input type="file" id="glb-upload" accept=".glb,.gltf" hidden />
+        </label>
+      </div>
+
+      <div id="sheet-objects" class="sheet hidden">
+        <div class="sheet-header">
+          <span>Scene Objects</span>
+          <button class="close-sheet" data-close="sheet-objects">✕</button>
+        </div>
+        <ul id="object-list" class="object-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+.mf-dock {
+  padding: 8px 12px 18px;
+  display: flex;
+  justify-content: center;
+}
+
+.mf-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  touch-action: none;
+}
+
+.mf-b {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  will-change: transform;
+  outline: none;
+}
+
+.mf-f {
+  --l: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--c);
+  color: var(--mf-icon);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.09),
+    0 calc(1px + var(--l) * 4px) calc(2px + var(--l) * 6px) var(--mf-sh);
+  transition: background-color 0.18s;
+}
+
+.mf-b:nth-child(1) { --c: var(--mf-c1); }
+.mf-b:nth-child(2) { --c: var(--mf-c2); }
+.mf-b:nth-child(3) { --c: var(--mf-c3); }
+.mf-b:nth-child(4) { --c: var(--mf-c4); }
+.mf-b:nth-child(5) { --c: var(--mf-c5); }
+
+.mf-i {
+  width: 40%;
+  height: 40%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  will-change: transform;
+}
+
+.mf-hit .mf-f {
+  animation: mf-sq 0.42s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@keyframes mf-sq {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.12, 0.86); }
+  55% { transform: scale(0.95, 1.05); }
+  100% { transform: scale(1); }
+}
