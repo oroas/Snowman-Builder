@@ -32,6 +32,12 @@ export function initSketch2D(onSent) {
     sendBtn.textContent = `Send to 3D (${completedShapes.length})`;
   }
 
+  document.getElementById('btn-undo-canvas').addEventListener('click', () => {
+    completedShapes.pop();
+    redrawCanvas();
+    updateSendButton();
+  });
+
   document.getElementById('btn-clear-canvas').addEventListener('click', () => {
     completedShapes = [];
     currentPoints = [];
@@ -89,6 +95,12 @@ export function initSketch2D(onSent) {
       ctx.arc(a.x, a.y, Math.hypot(b.x - a.x, b.y - a.y), 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
+    } else if (s.tool === 'rect') {
+      const a = s.points[0];
+      const b = s.points[s.points.length - 1];
+      ctx.rect(a.x, a.y, b.x - a.x, b.y - a.y);
+      ctx.fill();
+      ctx.stroke();
     } else {
       ctx.moveTo(s.points[0].x, s.points[0].y);
       for (let i = 1; i < s.points.length; i++) ctx.lineTo(s.points[i].x, s.points[i].y);
@@ -139,6 +151,14 @@ export function initSketch2D(onSent) {
         const c = toWorld2D(s.points[0]);
         const e = toWorld2D(s.points[s.points.length - 1]);
         shape.absarc(c.x, c.y, Math.max(0.08, c.distanceTo(e)), 0, Math.PI * 2, false);
+      } else if (s.tool === 'rect') {
+        const a = toWorld2D(s.points[0]);
+        const b = toWorld2D(s.points[s.points.length - 1]);
+        shape.moveTo(a.x, a.y);
+        shape.lineTo(b.x, a.y);
+        shape.lineTo(b.x, b.y);
+        shape.lineTo(a.x, b.y);
+        shape.closePath();
       } else {
         const sampled = s.points.filter((_, i) => i % 2 === 0);
         const first = toWorld2D(sampled[0]);
