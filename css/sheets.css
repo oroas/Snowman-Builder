@@ -66,6 +66,43 @@
   align-items: center;
 }
 
+.color-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.swatches {
+  display: flex;
+  gap: 6px;
+}
+
+.swatch-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.swatch-btn.active {
+  transform: scale(1.14);
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--paper-card), 0 0 0 3.5px var(--ink);
+}
+
+#color-picker {
+  width: 30px;
+  height: 26px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+  padding: 1px;
+}
+
 .tool-btn,
 .btn {
   background: var(--paper);

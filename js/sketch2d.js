@@ -15,6 +15,18 @@ export function initSketch2D(onSent) {
   let currentPoints = [];
   let completedShapes = [];
 
+  document.querySelectorAll('.swatch-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.swatch-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      colorPicker.value = btn.dataset.color;
+    });
+  });
+
+  colorPicker.addEventListener('input', () => {
+    document.querySelectorAll('.swatch-btn').forEach((b) => b.classList.remove('active'));
+  });
+
   depthSlider.addEventListener('input', () => {
     depthVal.textContent = depthSlider.value;
   });

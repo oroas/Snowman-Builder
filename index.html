@@ -86,7 +86,17 @@
           <button class="tool-btn" data-tool="rect">Rect</button>
           <button class="tool-btn" data-tool="closed">Shape</button>
           <button class="tool-btn" data-tool="stroke">Stroke</button>
-          <input type="color" id="color-picker" value="#c84b31" title="Color" />
+        </div>
+        <div class="color-bar">
+          <div class="swatches" id="color-swatches">
+            <button type="button" class="swatch-btn active" data-color="#c84b31" style="background:#c84b31" title="Cranberry"></button>
+            <button type="button" class="swatch-btn" data-color="#3b6e52" style="background:#3b6e52" title="Pine"></button>
+            <button type="button" class="swatch-btn" data-color="#d4a338" style="background:#d4a338" title="Gold"></button>
+            <button type="button" class="swatch-btn" data-color="#ffffff" style="background:#ffffff" title="Snow"></button>
+            <button type="button" class="swatch-btn" data-color="#1e3329" style="background:#1e3329" title="Coal"></button>
+            <button type="button" class="swatch-btn" data-color="#6d94b0" style="background:#6d94b0" title="Frost"></button>
+          </div>
+          <input type="color" id="color-picker" value="#c84b31" title="Custom Color" />
         </div>
         <div class="control-row">
           <label for="depth-slider">Depth <span id="depth-val">0.35</span></label>
